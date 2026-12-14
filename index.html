@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purr &amp; Paw Clinic</title>
+<meta name="claude:search" content="A richly animated demo website for a veterinary clinic: a counting preloader, a deep teal hero with a vet hugging a golden retriever, a pinned image that expands to full screen on scroll, a horizontal scrolling services row, stacking review cards and an emergency section. Visitors book an appointment through a two-step form that ends in a confirmation popup. Built with GSAP scroll animations and smooth scrolling, like an award-style agency landing page.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>try{var nv=performance.getEntriesByType("navigation")[0];if(sessionStorage.getItem("pp-seen")&&!(nv&&nv.type==="reload"))document.documentElement.classList.add("seen");sessionStorage.setItem("pp-seen","1")}catch(e){}</script>
+<script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash){window.scrollTo(0,0);addEventListener("pageshow",function(){window.scrollTo(0,0)})}</script>
+</head>
+<body data-page="home">
+<div id="pt" aria-hidden="true"><img src="img/logo.webp" alt="" width="323" height="200"></div>
+
+<div id="vl" role="status" aria-label="Loading Purr and Paw Clinic">
+ <svg class="icon" viewBox="0 0 200 200" aria-hidden="true">
+  <circle class="ear" cx="66" cy="20" r="7"/>
+  <circle class="ear" cx="134" cy="20" r="7" style="animation-delay:.05s"/>
+  <path class="tube" d="M66 24 C 30 60, 30 115, 100 150"/>
+  <path class="tube t2" d="M134 24 C 170 60, 170 115, 100 150"/>
+  <path class="tube t3" d="M100 150 C 100 178, 140 186, 158 166"/>
+  <g class="chest"><circle cx="164" cy="158" r="15" fill="#0a3330"/><circle cx="164" cy="158" r="8" fill="#9fe3dc"/></g>
+  <g class="vpaw"><ellipse cx="100" cy="98" rx="17" ry="14"/><ellipse cx="78" cy="78" rx="7" ry="9"/><ellipse cx="91" cy="66" rx="7" ry="9"/><ellipse cx="109" cy="66" rx="7" ry="9"/><ellipse cx="122" cy="78" rx="7" ry="9"/></g>
+  <g class="cross"><circle cx="150" cy="44" r="16" fill="#e5484d"/><rect x="146" y="35" width="8" height="18" rx="2" fill="#fff"/><rect x="141" y="40" width="18" height="8" rx="2" fill="#fff"/></g>
+ </svg>
+ <svg class="ecg" viewBox="0 0 220 36" aria-hidden="true"><path d="M0 18 H70 L80 18 L88 4 L98 32 L106 10 L113 18 H150 L156 13 L162 18 H220"/></svg>
+ <img class="vlogo" src="img/logo.webp" alt="" width="323" height="200">
+ <div class="name">Purr &amp; Paw</div>
+ <div class="tag">Veterinary care · Austin</div>
+</div>
+<div id="prog"></div>
+<div class="cur" id="cur"></div><div class="cur-d" id="curd"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="5.6" cy="10" rx="2.1" ry="2.7" transform="rotate(-22 5.6 10)"/><ellipse cx="9.6" cy="5.8" rx="2.1" ry="2.8"/><ellipse cx="14.4" cy="5.8" rx="2.1" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.1" ry="2.7" transform="rotate(22 18.4 10)"/><path d="M12 21.5c-3.3 0-6.3-1.7-6.3-4.4 0-3 3.1-5.9 6.3-5.9s6.3 2.9 6.3 5.9c0 2.7-3 4.4-6.3 4.4z"/></g></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></g></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></g></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></g></symbol>
+ <symbol id="gg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></symbol>
+ <symbol id="hhmark" viewBox="0 0 32 32"><path fill="currentColor" d="M8.6 9.4C5.8 8.1 2.6 10.2 2.6 14.6c0 3.1 1.3 5.2 3.2 5.2 1.5 0 2.2-1.7 2.4-3.8zM23.4 9.4c2.8-1.3 6 .8 6 5.2 0 3.1-1.3 5.2-3.2 5.2-1.5 0-2.2-1.7-2.4-3.8zM16 7.6c5.1 0 8.6 3.7 8.6 8.8 0 5.7-3.9 9.6-8.6 9.6s-8.6-3.9-8.6-9.6c0-5.1 3.5-8.8 8.6-8.8z"/><circle cx="12.6" cy="15.6" r="1.45" fill="var(--hhc,#f5a524)"/><circle cx="19.4" cy="15.6" r="1.45" fill="var(--hhc,#f5a524)"/><ellipse cx="16" cy="20.2" rx="2.4" ry="1.7" fill="var(--hhc,#f5a524)"/><path d="M16 21.9v1.6" stroke="var(--hhc,#f5a524)" stroke-width="1.2" stroke-linecap="round"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="hd" id="hd">
+ <div class="estrip"><i></i><span>Pet emergency? Call our urgent line: <a href="tel:+15552149111">(555) 214-9111</a></span></div>
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html"><span class="mk"><img src="img/logo.webp" alt="" width="323" height="200"></span><span class="lw">Purr <em>&amp;</em> Paw<small>Veterinary care · Austin</small></span></a>
+  <div class="links" id="links"><a href="index.html" data-nav="home">Home</a><a href="about.html" data-nav="about">About</a><a href="services.html" data-nav="services">Services</a><a href="contact.html" data-nav="contact">Contact</a><a href="#book" class="mob-only">Book a visit</a></div>
+  <span class="status" id="status"><i></i><span>Checking hours</span></span>
+  <a class="btn b-amb mag" href="#book"><span class="lbl">Book appointment</span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+ </nav>
+</div>
+
+<main id="top">
+<section class="hero" id="hero">
+ <div class="glow"></div><div class="glow g2"></div>
+ <svg class="paw" data-depth="30" style="width:90px;left:7%;top:30%"><use href="#paw"/></svg>
+ <svg class="paw" data-depth="-24" style="width:70px;right:9%;top:24%"><use href="#paw"/></svg>
+ <svg class="paw" data-depth="18" style="width:120px;right:4%;top:52%"><use href="#paw"/></svg>
+ <svg class="paw" data-depth="-14" style="width:60px;left:14%;top:58%"><use href="#paw"/></svg>
+ <div class="htop">
+  <span class="chip hchip"><i></i>Next open appointment: <b id="nextSlot">Today, 3:30 PM</b></span>
+  <h1 class="hl"><span class="sr">Care that wags back.</span>
+   <span class="ln" aria-hidden="true"><span class="li">Care that</span></span>
+   <span class="ln" aria-hidden="true"><span class="li"><em>wags</em> back.</span></span>
+  </h1>
+  <p class="hsub">Fear-free vet care for dogs, cats and small pets in Austin. Same-day appointments, and a written price before any treatment.</p>
+  <div class="cta">
+   <a class="btn b-amb mag" href="#book"><span class="lbl">Book appointment</span><span class="ar"><svg><use href="#arrow"/></svg></span></a>
+   <a class="btn b-ghost mag" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg>(555) 214-9111</a>
+  </div>
+ </div>
+ <div class="fan" id="fan">
+  <div class="card cp" data-d="-2" style="--d:-2;--a:2;z-index:8"><img src="img/exam-room.webp" width="1100" height="825" alt="Calm exam room with a golden retriever resting on the table"><span class="cl">Calm, quiet exam rooms</span></div>
+  <div class="card ci c-amb" data-d="-1" style="--d:-1;--a:1;z-index:9"><div class="gwrap"><svg><use href="#gg"/></svg>Google</div><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><b class="big">4.9</b><span>Average from 1,240 Google reviews</span></div>
+  <div class="card cp" data-d="1" style="--d:1;--a:1;z-index:9"><img src="img/vet-maya.webp" width="700" height="933" alt="Portrait of Dr. Claire Whitman"><span class="cl">Dr. Claire Whitman, DVM<br><span style="font-weight:600;opacity:.8">Lead veterinarian</span></span></div>
+  <div class="card ci c-red" data-d="2" style="--d:2;--a:2;z-index:8"><span class="ico"><svg class="ic"><use href="#phone"/></svg></span><b>Urgent line</b><a href="tel:+15552149111">(555) 214-9111</a><span>Same-day slots for pets who can't wait</span></div>
+  <div class="card cp" data-d="0" style="--d:0;--a:0;z-index:10"><img src="img/hero-wide.webp" width="2400" height="1350" style="object-position:48% 40%" alt="Smiling veterinarian in teal scrubs hugging a happy golden retriever" fetchpriority="high"><span class="cl">Fear-free care, every single visit</span></div>
+ </div>
+ <div class="scrollhint" aria-hidden="true">Scroll<i></i></div>
+ <div class="hx" id="hx">
+  <div class="hx-shade"></div>
+  <div class="hx-in">
+   <span class="kick"><svg><use href="#paw"/></svg>Fear-free, start to finish</span>
+   <h2><span class="m"><span class="w">Gentle hands.</span></span><span class="m"><span class="w"><em>Happy</em> tails.</span></span></h2>
+   <a class="hx-btn" href="#book"><span class="hx-ring"></span><span class="hx-ring r2"></span><svg class="hx-pw"><use href="#paw"/></svg><b>Book a visit</b></a>
+   <p class="hx-sub">Same-day slots, a written price first, and a vet who sits on the floor with your pet.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band proof" aria-label="The clinic in numbers">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="kick"><svg><use href="#paw"/></svg>Trusted across Austin</span><h2 class="sh">Fifteen years of<br><em>happy tails</em>.</h2></div><p class="lead" data-r>Thousands of Austin families trust us with their dogs, cats and small pets. Here's what that looks like.</p></div>
+  <div class="stats">
+   <div><b><span data-count="15">15</span>+</b><span>Years in Austin</span></div>
+   <div><b><span data-count="5000" data-sep="1">5,000</span>+</b><span>Pets treated</span></div>
+   <div><b><span data-count="4.9" data-dec="1">4.9</span></b><span><svg class="gmini"><use href="#gg"/></svg>Average Google rating</span></div>
+   <div><b>&lt;<span data-count="60">60</span>m</b><span>Typical lab results</span></div>
+  </div>
+  <div class="scta" data-r><a class="btn b-amb mag" href="#book"><span class="lbl">Book a visit</span><span class="ar"><svg><use href="#arrow"/></svg></span></a><a class="btn b-ghost mag" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg><span class="lbl">(555) 214-9111</span></a></div>
+ </div>
+ <div class="strip" aria-hidden="true"><div class="srow" id="sr1"></div><div class="srow" id="sr2"></div></div>
+</section>
+
+<section class="mq" aria-label="Pets we treat: dogs, cats, rabbits, birds, guinea pigs, ferrets, reptiles">
+ <div class="mq-row"><div class="mq-t"></div><div class="mq-t" aria-hidden="true"></div></div>
+ <div class="mq-row o"><div class="mq-t"></div><div class="mq-t" aria-hidden="true"></div></div>
+</section>
+
+<section id="services">
+ <div class="svc-pin">
+  <div class="svc-head">
+   <div><span class="kick"><svg><use href="#paw"/></svg>Services</span><h2 class="sh">Everything your pet<br>needs, one roof.</h2></div>
+   <div><p class="lead" data-r>From first puppy shots to senior comfort care. Every service starts with a clear, written price.</p><div class="scta" data-r style="margin-top:20px"><a class="btn b-tl mag" href="#book"><span class="lbl">Book any service</span><span class="ar"><svg><use href="#arrow"/></svg></span></a></div></div>
+  </div>
+  <div class="tw"><div class="track" id="track"></div></div>
+  <div class="hs-bar"><i></i></div>
+ </div>
+</section>
+
+<section class="band why">
+ <div class="wrap">
+  <div class="wg">
+   <div class="sticky"><span class="kick"><svg><use href="#paw"/></svg>Why Purr &amp; Paw</span><h2 class="sh">A calmer kind<br>of <em>vet visit</em>.</h2><p class="lead" data-r>Pets pick up on stress. We built our clinic around keeping them relaxed, and keeping you informed.</p><div class="scta" data-r><a class="btn b-amb mag" href="#book"><span class="lbl">Book a visit</span><span class="ar"><svg><use href="#arrow"/></svg></span></a><a class="btn b-ghost mag" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg><span class="lbl">(555) 214-9111</span></a></div></div>
+   <div id="why"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="vets">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="kick"><svg><use href="#paw"/></svg>Meet the vets</span><h2 class="sh">The people who'll<br>know your pet by name.</h2></div><p class="lead" data-r>Licensed veterinarians with decades of combined experience, and pets of their own at home. Pick one to book with them.</p></div>
+  <ul class="vlist" id="vetlist"></ul>
+  <div class="scta" data-r><a class="btn b-tl mag" href="#book"><span class="lbl">Book with any of our vets</span><span class="ar"><svg><use href="#arrow"/></svg></span></a><a class="btn b-line mag" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg><span class="lbl">(555) 214-9111</span></a></div>
+ </div>
+ <div class="vfollow" id="vfollow" aria-hidden="true"><div class="vf-in" id="vfin"></div></div>
+</section>
+
+<section class="band proc">
+ <div class="wrap pg">
+  <div class="sticky"><span class="kick"><svg><use href="#paw"/></svg>First visit</span><h2 class="sh">What to expect,<br>step by step.</h2><p class="lead" data-r style="margin-top:24px">No surprises. Here's exactly how your first visit with us goes.</p><div class="scta" data-r><a class="btn b-tl mag" href="#book"><span class="lbl">Book your first visit</span><span class="ar"><svg><use href="#arrow"/></svg></span></a><a class="btn b-line mag" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg><span class="lbl">(555) 214-9111</span></a></div></div>
+  <div class="steps" id="steps"><div class="rail"><i></i></div></div>
+ </div>
+</section>
+
+<section class="band offer" id="offer">
+ <div class="wrap og">
+  <div class="otx">
+   <span class="kick"><svg><use href="#paw"/></svg>For new clients</span>
+   <h2 class="sh">Scratch to unwrap your welcome gift.</h2>
+   <p data-r>Every new dog or cat gets something on us. Scratch the ticket to see what it is.</p>
+   <ul class="operks" data-r><li>Full nose-to-tail checkup</li><li>Weight, teeth and coat check</li><li>A written care plan to take home</li></ul>
+  </div>
+  <div>
+   <div class="tkw">
+    <div class="ticket" id="ticket">
+     <div class="tkl">
+      <span class="tk1">Purr &amp; Paw welcome gift</span>
+      <div class="prize"><b>$0</b><span>First wellness exam</span></div>
+      <span class="code">Code<strong>WELCOME-PAW</strong></span>
+      <canvas id="scratch" role="img" aria-label="Scratch area. Drag across it to reveal your gift, or use the reveal button below."></canvas>
+      <div class="tconf" id="tconf"></div>
+     </div>
+     <div class="tr"><div class="bars"></div><span>One pet, one visit</span></div>
+    </div>
+   </div>
+   <div class="tkact">
+    <button class="lnk" id="reveal" type="button">Can't scratch? Tap to reveal</button>
+    <a class="btn b-dark mag claim" id="claim" href="#book" data-svc="Wellness exam" hidden><span class="lbl">Claim your free exam</span><span class="ar" style="background:var(--amb);color:#231500"><svg><use href="#arrow"/></svg></span></a>
+   </div>
+   <p class="tfine">Vaccines and tests are priced separately. One per new pet.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band rvw2" id="reviews">
+ <div class="rstage">
+ <div class="wrap rg sceneA">
+  <div>
+   <span class="kick"><svg><use href="#paw"/></svg>Reviews</span>
+   <h2 class="sh">What pet parents text us.</h2>
+   <p class="lead" data-r style="margin-top:22px">Real moments from the exam room, the surgery suite and the Saturday-morning emergencies.</p>
+   <div class="score" data-r><b>4.9</b><div><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><span>From 1,240 Google reviews</span></div></div>
+   <span class="gbadge" data-r><svg><use href="#gg"/></svg>Rated 4.9 on Google Reviews</span>
+  </div>
+  <div class="pwrap">
+   <div class="pblob"></div>
+   <span class="ftag t1"><svg><use href="#star"/></svg>So gentle with Bella</span>
+   <span class="ftag t2"><svg><use href="#star"/></svg>Honest prices</span>
+   <span class="ftag t3"><svg><use href="#star"/></svg>Seen in 2 hours</span>
+   <div class="phone" role="img" aria-label="Phone showing a chat between pet owners and the clinic">
+    <div class="screen">
+     <div class="chd"><span class="mk"><svg><use href="#paw"/></svg></span><div><b>Purr &amp; Paw</b><small>Online · replies in minutes</small></div></div>
+     <div class="cbody"><div class="msgs" id="msgs"></div><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+     <div class="cin"><span>Message</span><i><svg><use href="#arrow"/></svg></i></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap sceneB" aria-label="Google reviews">
+  <div class="gb-head">
+   <div><span class="kick"><svg><use href="#gg"/></svg>Google reviews</span><h2>Loved by Austin's <em>pet parents</em>.</h2></div>
+   <div class="gsum"><svg class="glogo"><use href="#gg"/></svg><div><b>4.9</b><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><span>1,240 reviews</span></div></div>
+  </div>
+  <div class="gcar" id="gcar">
+   <div class="gview"><div class="gtrack" id="gtrack"></div></div>
+   <div class="gctl"><button class="gnav" id="gprev" type="button" aria-label="Previous reviews"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><div class="gdots" id="gdots"></div><button class="gnav" id="gnext" type="button" aria-label="Next reviews"><svg><use href="#arrow"/></svg></button></div>
+  </div>
+  <div class="scta" data-r style="justify-content:center"><a class="btn b-tl mag" href="#book"><span class="lbl">Book a visit</span><span class="ar"><svg><use href="#arrow"/></svg></span></a><a class="btn b-line mag" href="https://www.google.com/maps/search/?api=1&query=Purr+and+Paw+Clinic+Austin"><svg class="ic" style="width:20px;height:20px"><use href="#gg"/></svg><span class="lbl">Read more on Google</span></a></div>
+ </div>
+ </div>
+</section>
+
+<section class="band qb" id="booking">
+ <div class="wrap qg">
+  <div class="qtx">
+   <span class="kick"><svg><use href="#paw"/></svg>Book online</span>
+   <h2 class="sh">Book a visit in <em>under a minute</em>.</h2>
+   <p class="lead" data-r>Pick a time that suits you. We'll confirm right away, no phone tag needed.</p>
+   <ul class="qperks" data-r><li>Same-day slots every day</li><li>A written price before any treatment</li><li>First wellness exam free for new pets</li></ul>
+   <p class="qnext" data-r><i></i>Next open: <b id="nextSlot2"></b></p>
+  </div>
+  <form class="qform" id="qform" novalidate>
+   <div class="qhead"><div><b>Quick booking</b><span>About 60 seconds · no payment needed</span></div><span class="qlive"><i></i>Live slots</span></div>
+   <div class="qbody">
+   <div class="qfull"><span class="lb" id="qpetL">Who's coming in?</span>
+    <div class="qpets" id="qpets" role="radiogroup" aria-labelledby="qpetL"></div>
+    <select id="qpet" class="sr-sel" tabindex="-1" aria-hidden="true"><option value="">Choose</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Other</option></select>
+   </div>
+   <div class="qfull"><label class="lb" for="qsvc">Service</label><select id="qsvc" data-dd="Choose a service"><option value="">Choose a service</option></select></div>
+   <div class="qrow">
+    <div><label class="lb" for="qday">Day</label><select id="qday" data-dd="Choose a day"></select></div>
+    <div><label class="lb" for="qtime">Time</label><select id="qtime" data-dd="Pick a day first"></select></div>
+   </div>
+   <div class="qrow">
+    <div><label class="lb" for="qname">Your name</label><div class="qi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input type="text" id="qname" autocomplete="name" placeholder="Jordan Smith"></div></div>
+    <div><label class="lb" for="qphone">Phone</label><div class="qi"><svg class="ic"><use href="#phone"/></svg><input type="tel" id="qphone" autocomplete="tel" inputmode="tel" placeholder="(512) 555-0142"></div></div>
+   </div>
+   <div class="qfull"><label class="lb" for="qnote">What's going on? <span class="sum">(optional)</span></label><textarea id="qnote" rows="2" placeholder="Limping since yesterday, due for vaccines..."></textarea></div>
+   <p class="err" id="qerr" role="alert"></p>
+   <button class="btn b-tl qbtn" type="submit" id="qsubmit"><span class="sp"></span><span class="lbl">Book appointment</span><span class="ar"><svg><use href="#arrow"/></svg></span></button>
+   <p class="qtrust"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>Free to cancel or change any time</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="band faqs" id="faq">
+ <div class="wrap fg">
+  <div class="fleft">
+   <span class="kick"><svg><use href="#paw"/></svg>FAQ</span>
+   <h2 class="sh">Questions pet parents ask us.</h2>
+   <p class="lead" data-r style="margin-top:20px">Can't find your answer? Call <b>(555) 214-9111</b>. A real person picks up.</p><div class="scta" data-r><a class="btn b-tl mag" href="#book"><span class="lbl">Book a visit</span><span class="ar"><svg><use href="#arrow"/></svg></span></a><a class="btn b-line mag" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg><span class="lbl">(555) 214-9111</span></a></div>
+   <div class="stage">
+    <div class="bubble" id="bubble" aria-live="polite">Hi, I'm Biscuit! Ask me anything.</div>
+    <svg class="dog" id="dog" viewBox="0 0 400 440" role="img" aria-label="Biscuit, a cartoon golden retriever, sitting and wagging his tail">
+     <defs>
+      <linearGradient id="dg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b862"/><stop offset="1" stop-color="#d98b33"/></linearGradient>
+      <clipPath id="dclip"><path d="M118 424C106 330 138 252 200 242c64 8 94 86 84 182z"/></clipPath>
+     </defs>
+     <ellipse cx="205" cy="424" rx="150" ry="14" fill="#0a3330" opacity=".14"/>
+     <path class="tail" d="M276 392c44-4 74-36 78-84" stroke="#d98b33" stroke-width="26" stroke-linecap="round" fill="none"/>
+     <g class="body">
+      <path d="M118 424C106 330 138 252 200 242c64 8 94 86 84 182z" fill="url(#dg1)"/>
+      <g clip-path="url(#dclip)"><ellipse cx="292" cy="360" rx="64" ry="130" fill="#b86f22" opacity=".35"/></g>
+      <ellipse cx="200" cy="332" rx="52" ry="74" fill="#fbd9a3"/>
+      <rect x="158" y="336" width="36" height="88" rx="18" fill="#eaa451"/>
+      
+      <ellipse cx="176" cy="420" rx="24" ry="12" fill="#fbd9a3"/>
+      <g class="wleg"><rect x="208" y="336" width="36" height="88" rx="18" fill="#eaa451"/><ellipse cx="226" cy="420" rx="24" ry="12" fill="#fbd9a3"/></g>
+     </g>
+     <path d="M150 262c22 22 78 22 100 0" stroke="#0f766e" stroke-width="13" fill="none" stroke-linecap="round"/>
+     <circle cx="200" cy="284" r="11" fill="#f5a524" stroke="#b77300" stroke-width="2"/>
+     <g class="head">
+      <path class="earL" d="M136 128c-40 6-52 76-30 112 12 20 40 10 44-14z" fill="#b86f22"/>
+      <path class="earR" d="M264 128c40 6 52 76 30 112-12 20-40 10-44-14z" fill="#b86f22"/>
+      <circle cx="200" cy="170" r="84" fill="url(#dg1)"/>
+      <ellipse cx="176" cy="124" rx="34" ry="18" fill="#fff" opacity=".18"/>
+      <ellipse cx="200" cy="212" rx="48" ry="36" fill="#fbd9a3"/>
+      <g class="eyes"><g class="lids">
+       <circle cx="168" cy="164" r="11" fill="#1d1410"/><circle cx="232" cy="164" r="11" fill="#1d1410"/>
+       <g class="pupils"><circle cx="171" cy="160" r="3.6" fill="#fff"/><circle cx="235" cy="160" r="3.6" fill="#fff"/></g>
+      </g></g>
+      <path d="M154 140q14-10 28-2M218 138q14-8 28 2" stroke="#b86f22" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M185 196c0-8 30-8 30 0 0 8-9 14-15 14s-15-6-15-14z" fill="#2b1d14"/>
+      <path d="M200 210v8M200 218c-5 9-16 11-22 4M200 218c5 9 16 11 22 4" stroke="#2b1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path class="tongue" d="M190 226c0 18 20 18 20 0z" fill="#f27a8a"/>
+     </g>
+    </svg>
+    <p class="dname">Biscuit, our clinic greeter. Click him.</p>
+   </div>
+  </div>
+  <div class="faq" id="faqs"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fcta2">
+   <svg class="bigpaw" aria-hidden="true"><use href="#paw"/></svg>
+   <div>
+    <span class="kick"><svg><use href="#paw"/></svg>Book in under 2 minutes</span>
+    <h2 class="sh">Ready when <em>they</em> are.</h2>
+    <p class="fnext">Next open appointment <b id="nextSlot3"></b></p>
+    <a class="fcall" href="tel:+15552149111"><svg class="ic" style="width:18px;height:18px"><use href="#phone"/></svg>Rather talk? (555) 214-9111</a>
+   </div>
+   <div>
+    <p class="fq">Who's coming in? Pick one to start.</p>
+    <div class="petbtns"><button class="petbtn" type="button" data-pet="Dog"><svg><use href="#paw"/></svg>Dog<small>Book a dog visit</small></button><button class="petbtn" type="button" data-pet="Cat"><svg><use href="#paw"/></svg>Cat<small>Book a cat visit</small></button><button class="petbtn" type="button" data-pet="Rabbit"><svg><use href="#paw"/></svg>Rabbit<small>Small pets too</small></button><button class="petbtn" type="button" data-pet="Other"><svg><use href="#paw"/></svg>Other<small>Birds, reptiles...</small></button></div>
+   </div>
+  </div>
+  <div class="fgrid">
+   <div><a class="logo" href="index.html"><span class="mk"><img src="img/logo.webp" alt="" width="323" height="200"></span><span class="lw">Purr <em>&amp;</em> Paw<small>Veterinary care · Austin</small></span></a><p class="fp">Gentle, honest veterinary care for Austin's dogs, cats and small pets since 2011.</p>
+    <div class="social">
+     <a href="https://www.instagram.com/" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+     <a href="https://www.facebook.com/" aria-label="Facebook"><svg class="ic" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a>
+     <a href="https://www.tiktok.com/" aria-label="TikTok"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 2.7 2.4 4.5 5 5"/></svg></a>
+    </div>
+   </div>
+   <div><h4>Explore</h4><ul><li><a class="fl" href="index.html">Home</a></li><li><a class="fl" href="about.html">About us</a></li><li><a class="fl" href="services.html">Services</a></li><li><a class="fl" href="contact.html">Contact</a></li><li><a class="fl" href="#book">Book online</a></li></ul></div>
+   <div><h4>Hours</h4><p class="fstat" id="fstat"><i></i><span></span></p><ul class="hrs" id="hrs"></ul></div>
+   <div><h4>Visit</h4><ul>
+    <li class="fci"><svg class="ic"><use href="#pin"/></svg><span>2418 Hollow Oak Ln<br>Austin, TX 78741</span></li>
+    <li class="fci"><svg class="ic"><use href="#phone"/></svg><a class="fl" href="tel:+15552149111">(555) 214-9111</a></li>
+    <li class="fci"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><a class="fl" href="mailto:hello@purrandpaw.com">hello@purrandpaw.com</a></li>
+    <li><a class="fdir" href="https://www.google.com/maps/search/?api=1&query=2418+Hollow+Oak+Ln+Austin+TX">Get directions<svg><use href="#arrow"/></svg></a></li>
+   </ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Purr &amp; Paw Clinic</span><span class="flegal"><a href="privacy.html">Privacy Policy</a><i>·</i><a href="terms.html">Terms &amp; Conditions</a></span><button class="totop" type="button" id="totop">Back to top<i><svg><use href="#arrow"/></svg></i></button></div>
+  <div class="giant" id="giant" aria-hidden="true">Purr &amp; Paw</div>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn b-line" href="tel:+15552149111"><svg class="ic" style="width:20px;height:20px"><use href="#phone"/></svg><span class="lbl">Call</span></a><a class="btn b-tl" href="#book"><span class="lbl">Book appointment</span></a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="ov" data-close></div>
+ <div class="box" data-lenis-prevent>
+  <button class="x" data-close aria-label="Close">×</button>
+  <div class="mtop">
+   <div class="pawrain" id="pawrain" aria-hidden="true"></div>
+   <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="conf" id="conf"></div>
+   <svg class="ck" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
+  </div>
+  <div class="mbody">
+  <span class="mok">Booking confirmed</span>
+  <h3 id="mt">You're booked!</h3>
+  <p id="msub">We can't wait to meet your pet.</p>
+  <div class="mtk"><span class="stamp" aria-hidden="true">Confirmed</span><dl id="mdl"></dl></div>
+  <div class="acts"><button class="btn b-line" type="button" id="copy"><span class="lbl">Copy details</span></button><button class="btn b-tl" type="button" data-close><span class="lbl">Done</span></button></div>
+  </div>
+ </div>
+</div>
+<div class="bmodal" id="bmodal" role="dialog" aria-modal="true" aria-labelledby="bmt">
+ <div class="ov" data-bclose></div>
+ <div class="bpanel" data-lenis-prevent>
+  <div class="bhead"><svg class="bhpaw" aria-hidden="true"><use href="#paw"/></svg><div><span class="kick"><svg><use href="#paw"/></svg>Book online</span><h3 id="bmt">Book a visit</h3><p class="bnext"><i></i>Next open: <b id="nextSlot4"></b></p></div><button class="x" type="button" data-bclose aria-label="Close booking">×</button></div>
+  <form class="form" id="bform" novalidate>
+   <div class="prog" id="prog2"><span class="pd on"><i>1</i>Visit</span><span class="bar"><b></b></span><span class="pd" id="pd2"><i>2</i>Your details</span></div>
+   <div class="step on" id="s1">
+    <fieldset><legend>Who's coming in?</legend><div class="opts" id="pets"></div>
+     <div class="otherw" id="otherw" hidden><label class="lb" for="otherpet">What kind of pet?</label><input type="text" id="otherpet" placeholder="e.g. hamster, turtle, parrot" autocomplete="off"></div></fieldset>
+    <div style="margin-bottom:24px"><label class="lb" id="svcLbl" for="ddbtn">Service</label><div class="dd" id="dd"><button type="button" class="dd-btn" id="ddbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="svcLbl ddval"><span id="ddval">Choose a service</span><svg viewBox="0 0 24 24" class="ic"><path d="M6 9l6 6 6-6"/></svg></button><ul class="dd-list" id="ddlist" role="listbox" aria-labelledby="svcLbl" tabindex="-1"></ul></div><select id="service" name="service" class="sr-sel" tabindex="-1" aria-hidden="true"><option value="">Choose a service</option></select></div>
+    <fieldset><legend>Pick a day</legend><div class="dates" id="dates"></div></fieldset>
+    <fieldset><legend>Pick a time</legend><div class="opts times" id="times"></div></fieldset>
+    <p class="err" id="e1" role="alert"></p>
+    <div class="acts"><span class="sum" id="sum1"></span><button class="btn b-tl" type="button" id="next"><span class="lbl">Continue</span><span class="ar"><svg><use href="#arrow"/></svg></span></button></div>
+   </div>
+   <div class="step" id="s2">
+    <div class="f2c">
+     <div><label class="lb" for="owner">Your name</label><input type="text" id="owner" autocomplete="name" placeholder="Jordan Smith"><p class="err" id="e-owner"></p></div>
+     <div><label class="lb" for="ownphone">Phone</label><input type="tel" id="ownphone" autocomplete="tel" inputmode="tel" placeholder="(512) 555-0142"><p class="err" id="e-ownphone"></p></div>
+     <div><label class="lb" for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@email.com"><p class="err" id="e-email"></p></div>
+     <div><label class="lb" for="petname">Pet's name</label><input type="text" id="petname" placeholder="Max"><p class="err" id="e-petname"></p></div>
+     <div class="full"><label class="lb" for="notes">Anything we should know? <span class="sum">(optional)</span></label><textarea id="notes" placeholder="Symptoms, nervous with strangers, medications…"></textarea></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="newc"> This is our first visit to Purr &amp; Paw</label>
+    <div class="acts"><button class="btn b-line" type="button" id="back"><span class="lbl">Back</span></button><button class="btn b-tl" type="submit" id="submit"><span class="sp"></span><span class="lbl">Confirm booking</span><span class="ar"><svg><use href="#arrow"/></svg></span></button></div>
+   </div>
+  </form>
+ </div>
+</div>
+<div class="csheet" id="csheet" role="dialog" aria-modal="true" aria-labelledby="cst">
+ <div class="ov" data-cclose></div>
+ <div class="cbox">
+  <button class="x" type="button" data-cclose aria-label="Close">×</button>
+  <span class="cring"><svg class="ic"><use href="#phone"/></svg></span>
+  <p class="cl2" id="cst">Calling Purr &amp; Paw</p>
+  <a class="cnum" id="cnum" href="tel:+15552149111">(555) 214-9111</a>
+  <p class="chint">If your computer can't place calls, dial this number from your phone.</p>
+  <div class="acts" style="justify-content:center"><button class="btn b-line" type="button" id="ccopy"><span class="lbl">Copy number</span></button><a class="btn b-tl" id="cgo" href="tel:+15552149111"><span class="lbl">Call again</span></a></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

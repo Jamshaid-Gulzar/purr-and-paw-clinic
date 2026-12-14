@@ -1,0 +1,8 @@
+index-v*.html
+*.v1.*
+*.v2.*
+js/site.v*.js
+img/team-old.webp
+img/staff-maria.webp
+__pycache__/
+_src/__pycache__/
