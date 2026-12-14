@@ -528,6 +528,7 @@ const build=()=>{
    .to(sides,{x:i=>+sides[i].dataset.d*innerWidth*.6,y:i=>-innerHeight*.18*Math.abs(+sides[i].dataset.d),rotation:i=>+sides[i].dataset.d*30,ease:'power2.in',duration:.7},.05)
    .to(ctr,{x:0,y:0,rotation:0,z:0,scale:1,width:()=>innerWidth,height:()=>innerHeight,left:()=>-innerWidth/2,top:()=>-fan.offsetTop,ease:'power2.inOut',duration:1},.1)
    .to(ctr,{borderRadius:0,ease:'power3.in',duration:.5},.55)
+   .to(sides,{opacity:0,ease:'power1.in',duration:.3},.45)
    .to('.paw,.scrollhint',{opacity:0,duration:.3},0)
    .to('#hx',{autoAlpha:1,duration:.25,ease:'none'},1.05)
    .fromTo('#hx .kick',{y:20,opacity:0},{y:0,opacity:1,duration:.2},1.1)
