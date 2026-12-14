@@ -173,7 +173,7 @@ const fitFan=()=>{if(!has('#fan .card'))return;const hero=$('.hero'),cta=$('.hto
  hero.style.setProperty('--cw',cw.toFixed(1)+'px');
  const ch=cw*1.3;fan.style.top=(cb+gap+lift+ch*1.1*1.06/2)+'px';
  /* short phones: grow the hero so the cards are never cut off */
- const need=cb+gap+lift+ch*1.1*1.06+28;if(need>hh)hero.style.height=need+'px'};
+ const need=cb+gap+lift+ch*1.1*1.06+28;if(innerWidth<=920&&need>hh)hero.style.height=need+'px'};
 fitFan();addEventListener('resize',fitFan);if(document.fonts)document.fonts.ready.then(fitFan);
 
 /* ---------- custom service dropdown + other pet ---------- */
