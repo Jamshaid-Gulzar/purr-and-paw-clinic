@@ -707,9 +707,15 @@ const build=()=>{
       .add(()=>squash(chars[i]),'<.1');
    };
    const hide=()=>{if(cur<0)return;if(tl)tl.kill();cur=-1;tl=gsap.timeline().to(pup,{yPercent:101,duration:.35,ease:'power2.in'})};
-   window.__gdogIn=()=>{size();show(0)};
-   chars.forEach((c,i)=>{c.addEventListener('mouseenter',()=>show(i));c.addEventListener('click',()=>show(i))});
-   if(fine){g.addEventListener('mouseleave',()=>{hideT=setTimeout(hide,700)})}
+   window.__gdogIn=()=>{size();show(0);gsap.delayedCall(2,()=>window.__gdogIdle&&window.__gdogIdle())};
+   chars.forEach((c,i)=>{c.addEventListener('mouseenter',()=>{pauseIdle();show(i)});c.addEventListener('click',()=>{pauseIdle();show(i)})});
+   /* always visible: every few seconds the pup tilts its head and bobs, so visitors notice it */
+   const idle=gsap.timeline({repeat:-1,repeatDelay:2.6,paused:true})
+    .to(pup,{rotation:-9,yPercent:-4,duration:.35,ease:'power2.out'})
+    .to(pup,{rotation:7,duration:.4,ease:'sine.inOut'})
+    .to(pup,{rotation:0,yPercent:0,duration:.6,ease:'elastic.out(1,.4)'});
+   let idleOn=false;window.__gdogIdle=()=>{idleOn=true;idle.restart(true)};
+   const pauseIdle=()=>{idle.pause();gsap.set(pup,{rotation:0});if(idleOn)gsap.delayedCall(2.5,()=>{if(!tl||!tl.isActive())idle.restart(true)})};
    addEventListener('resize',()=>{size();if(cur>=0){const p=spot(chars[cur]);gsap.set(wrap,{x:p.x,y:p.y})}});
   }
  }
