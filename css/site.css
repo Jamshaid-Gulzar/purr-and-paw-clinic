@@ -984,3 +984,13 @@ html #pt.in{animation:none;transform:none;transition:transform .5s cubic-bezier(
 html #pt.in img{opacity:1;transform:none;transition-delay:.2s}
 @keyframes ptsafe{to{transform:translateY(-100%)}}
 html.nog #pt{display:none}
+/* ---- mobile polish: compact one-line pill, bigger headline, smaller equal-width buttons ---- */
+@media(max-width:560px){
+ .hchip{white-space:nowrap;font-size:12.5px;padding:7px 13px;gap:8px}
+ .hl{font-size:clamp(50px,16vw,84px)}
+ .btn{min-height:44px;padding:0 18px;font-size:14.5px;gap:8px}
+ .btn .ar{width:24px;height:24px;margin-right:-8px}
+ .btn .ar svg{width:13px;height:13px}
+ .cta .btn,.scta .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+ .mbar .btn{min-height:46px}
+}
